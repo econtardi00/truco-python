@@ -11,7 +11,10 @@ class Carta:
     def __repr__(self) -> str:
         return f'{self.valor} {self.naipe}'
 
-
+    @property
+    def forca(self):
+        return self.VALORES.index(self.valor)
+    
 class Baralho:
     def __init__(self):
         self.cartas = [Carta(v, n) for v in Carta.VALORES for n in Carta.NAIPES]
@@ -47,10 +50,29 @@ class Jogador():
         
         return self.mao.pop(carta_escolhida - 1)
 
+
 class Bot(Jogador):
     def jogar_carta(self, carta_escolhida=None):
         indice_aleatorio = random.randrange(len(self.mao))
         return self.mao.pop(indice_aleatorio)
+
+
+class Condicoes:
+    def __init__(self):
+        self.ponto_jogador = 0
+        self.ponto_bot = 0  
+
+    def rodada(self, vira, carta_jogador, carta_bot):
+        
+        
+        if carta_jogador.forca > carta_bot.forca:
+            self.ponto_jogador += 1
+            return 'Você venceu a rodada!'
+        elif carta_jogador.forca < carta_bot.forca:
+            self.ponto_bot += 1
+            return 'Oponente venceu a rodada!'
+        else:
+            return 'Empate!'
 
 
 # ==========================================
@@ -81,6 +103,8 @@ def iniciar_jogo():
     jogador = Jogador()
     baralho = Baralho()
     bot = Bot()
+    condicoes = Condicoes()
+    
     baralho.embaralhar()
 
 
@@ -93,11 +117,14 @@ def iniciar_jogo():
 
     while jogador.mao:
         carta_jogador = pedir_carta_usuario(jogador)      
-        print(f'Você jogou: {carta_jogador}. \n')
+        print(f'Você jogou: {carta_jogador}.\n')
 
         carta_bot = bot.jogar_carta()
         print(f'O oponente jogou: {carta_bot}\n')
 
+        rodada = condicoes.rodada(vira, carta_jogador, carta_bot)
+        print(f'{rodada}\n')
+    
     print('Fim da mão!')
 
 
