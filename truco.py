@@ -3,10 +3,10 @@ import random
 class Carta:
     VALORES = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3']
     NAIPES = ['♦️', '♠️', '♥️', '♣️']
-    
+
     def __init__(self, valor, naipe):
-        self.valor = valor      
-        self.naipe = naipe   
+        self.valor = valor
+        self.naipe = naipe
 
     def __repr__(self) -> str:
         return f'{self.valor} {self.naipe}'
@@ -14,7 +14,22 @@ class Carta:
     @property
     def forca(self):
         return self.VALORES.index(self.valor)
-    
+
+    @property
+    def forca_naipe(self):
+        return self.NAIPES.index(self.naipe)
+
+    @property
+    def valor_manilha(self):
+        proximo_indice = (self.forca + 1) % len(self.VALORES)
+        return self.VALORES[proximo_indice]
+
+    def poder(self, vira):
+        if self.valor == vira.valor_manilha:
+            return 100 + self.forca_naipe
+
+        return self.forca
+
 class Baralho:
     def __init__(self):
         self.cartas = [Carta(v, n) for v in Carta.VALORES for n in Carta.NAIPES]
@@ -59,20 +74,23 @@ class Bot(Jogador):
 
 class Condicoes:
     def __init__(self):
-        self.ponto_jogador = 0
-        self.ponto_bot = 0  
+        self.vazas_jogador = 0
+        self.vazas_bot = 0  
 
     def rodada(self, vira, carta_jogador, carta_bot):
-        
-        
-        if carta_jogador.forca > carta_bot.forca:
-            self.ponto_jogador += 1
+        poder_jogador = carta_jogador.poder(vira)
+        poder_bot = carta_bot.poder(vira)
+
+        if poder_jogador > poder_bot:
+            self.vazas_jogador += 1
             return 'Você venceu a rodada!'
-        elif carta_jogador.forca < carta_bot.forca:
-            self.ponto_bot += 1
+        
+        elif poder_jogador < poder_bot:
+            self.vazas_bot += 1
             return 'Oponente venceu a rodada!'
+        
         else:
-            return 'Empate!'
+            return 'Empate'
 
 
 # ==========================================
@@ -104,7 +122,7 @@ def iniciar_jogo():
     baralho = Baralho()
     bot = Bot()
     condicoes = Condicoes()
-    
+
     baralho.embaralhar()
 
 

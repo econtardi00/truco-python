@@ -7,7 +7,7 @@ Para entender as mecânicas implementadas, acesse as [Regras do jogo](REGRAS.md)
 ## 📝 Funcionalidades
 
 - [x] ✅ Preparação e baralho
-- [ ] ❌ Hierarquia das cartas
+- [x] ✅ Hierarquia das cartas
 - [ ] ❌ Dinâmica da Rodada
 - [ ] ❌ Sistema de apostas
 - [ ] ❌ Regras de reta final (11 pontos)
