@@ -12,7 +12,7 @@ O objetivo é ser o primeiro a atingir **12 pontos**.
 
 ---
 
-## 2. Hierarquia das Cartas **(A fazer)**
+## 2. Hierarquia das Cartas `(Funcionando)`
 Da **mais forte** para a **mais fraca**:
 `3 > 2 > A > K > J > Q > 7 > 6 > 5 > 4`
 
@@ -22,11 +22,10 @@ Da **mais forte** para a **mais fraca**:
 
 ---
 
-## 3. Dinâmica da Rodada (Mão) **(A fazer)**
+## 3. Dinâmica da Rodada (Mão) **(Em andamento)**
 Cada rodada vale inicialmente **1 ponto** e é decidida em uma melhor de **3 vazas** (turnos).
 
-* **Vencedor da Vaza:** Quem jogar a carta mais forte vence o turno e inicia o próximo.
-* **Carta Encoberta:** A partir da 2ª vaza, o jogador pode descartar uma carta virada para baixo (sem valor) para blefar ou esconder o jogo.
+* **Vencedor da Vaza:** Quem jogar a carta mais forte vence o turno e inicia o próximo..
 
 ### Critérios de Empate (Cangou / Melou)
 
@@ -50,7 +49,7 @@ Na sua vez de jogar, qualquer jogador pode pedir **Truco** para aumentar o valor
 
 ---
 
-## 5. Regras de Reta Final (11 Pontos) **(A fazer)**
+## 5. Regras da Mão de 11 **(A fazer)**
 * **Mão de 11:** Quando apenas um jogador atinge 11 pontos, ele olha as próprias cartas antes de jogar para decidir se disputa a rodada (que passa a valer **3 pontos**) ou se corre (cedendo **1 ponto** ao adversário).
   * *Nota:* É proibido pedir truco na Mão de 11.
 * **Mão de Ferro (`11 x 11`):** Quando ambos os jogadores empatam em 11 pontos, a rodada decisiva é jogada "no escuro" (nenhum jogador pode olhar suas próprias cartas).

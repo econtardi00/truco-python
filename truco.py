@@ -52,7 +52,7 @@ class Baralho:
         return vira
 
 
-class Jogador():
+class Jogador:
     def __init__(self):
         self.mao = []
 
@@ -74,27 +74,50 @@ class Bot(Jogador):
 
 class Condicoes:
     def __init__(self):
-        self.vazas_jogador = 0
-        self.vazas_bot = 0  
+        self.resultados_vazas = [] 
 
-    def rodada(self, vira, carta_jogador, carta_bot):
+    def registrar_rodada(self, vira, carta_jogador, carta_bot):
         poder_jogador = carta_jogador.poder(vira)
         poder_bot = carta_bot.poder(vira)
 
         if poder_jogador > poder_bot:
-            self.vazas_jogador += 1
+            self.resultados_vazas.append('Jogador')
             return 'Você venceu a rodada!'
         
         elif poder_jogador < poder_bot:
-            self.vazas_bot += 1
+            self.resultados_vazas.append('Bot')
             return 'Oponente venceu a rodada!'
         
         else:
+            self.resultados_vazas.append('Empate')
             return 'Empate'
 
+    def registrar_vencedor_mao(self):
+        vazas = self.resultados_vazas
+
+        if len(vazas) >= 2:
+            if vazas[0] == 'Jogador' and vazas[1] == 'Jogador':
+                return 'Jogador'
+            if vazas[0] == 'Bot' and vazas[1] == 'Bot':
+                return 'Bot'
+            
+            if vazas[0] == 'Empate' and vazas[1] != 'Empate':
+                return vazas[1]
+            if vazas[0] != 'Empate' and vazas[1] == 'Empate':
+                return vazas[0]
+
+        if len(vazas) == 3:
+            if vazas[2] != 'Empate':
+                return vazas[2]
+            if vazas[0] != 'Empate':
+                return vazas[0]
+            return 'Empate'
+            
+        return None
+            
 
 # ==========================================
-# FUNÇÕES DE INTERFACE E EXECUÇÃO
+# FUNÇÕES DE INTERFACE
 # ==========================================
 
 
@@ -116,35 +139,3 @@ def pedir_carta_usuario(jogador):
             print(f'{erro}\n')
 
     return carta_escolhida
-
-def iniciar_jogo():
-    jogador = Jogador()
-    baralho = Baralho()
-    bot = Bot()
-    condicoes = Condicoes()
-
-    baralho.embaralhar()
-
-
-    jogador.receber_mao(baralho.distribuir())
-    bot.receber_mao(baralho.distribuir())
-
-    vira = baralho.virar_carta()
-    print(f'Vira: {vira}\n')
-
-
-    while jogador.mao:
-        carta_jogador = pedir_carta_usuario(jogador)      
-        print(f'Você jogou: {carta_jogador}.\n')
-
-        carta_bot = bot.jogar_carta()
-        print(f'O oponente jogou: {carta_bot}\n')
-
-        rodada = condicoes.rodada(vira, carta_jogador, carta_bot)
-        print(f'{rodada}\n')
-    
-    print('Fim da mão!')
-
-
-if __name__ == '__main__':
-    iniciar_jogo()
