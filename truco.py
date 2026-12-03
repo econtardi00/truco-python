@@ -75,6 +75,7 @@ class Bot(Jogador):
 class Condicoes:
     def __init__(self):
         self.resultados_vazas = [] 
+        self.quem_comeca = 'Jogador'
 
     def registrar_rodada(self, vira, carta_jogador, carta_bot):
         poder_jogador = carta_jogador.poder(vira)
@@ -82,10 +83,12 @@ class Condicoes:
 
         if poder_jogador > poder_bot:
             self.resultados_vazas.append('Jogador')
+            self.quem_comeca = 'Jogador'
             return 'Você venceu a rodada!'
         
         elif poder_jogador < poder_bot:
             self.resultados_vazas.append('Bot')
+            self.quem_comeca = 'Bot'
             return 'Oponente venceu a rodada!'
         
         else:
@@ -112,9 +115,9 @@ class Condicoes:
             if vazas[0] != 'Empate':
                 return vazas[0]
             return 'Empate'
-            
+        
         return None
-            
+
 
 # ==========================================
 # FUNÇÕES DE INTERFACE

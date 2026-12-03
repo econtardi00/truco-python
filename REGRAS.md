@@ -22,10 +22,10 @@ Da **mais forte** para a **mais fraca**:
 
 ---
 
-## 3. Dinâmica da Rodada (Mão) **(Em andamento)**
+## 3. Dinâmica da Rodada (Mão) `(Funcionando)`
 Cada rodada vale inicialmente **1 ponto** e é decidida em uma melhor de **3 vazas** (turnos).
 
-* **Vencedor da Vaza:** Quem jogar a carta mais forte vence o turno e inicia o próximo..
+* **Vencedor da Vaza:** Quem jogar a carta mais forte vence o turno e inicia o próximo.
 
 ### Critérios de Empate (Cangou / Melou)
 
